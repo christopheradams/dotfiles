@@ -570,11 +570,10 @@ graphical display, but hide it if in terminal."
   :straight t)
 
 ;;; Evil
-(setq evil-want-C-i-jump nil)
-
 (use-package evil
   :straight t
   :init
+  (setq evil-want-C-i-jump nil)
   (setq evil-want-keybinding nil)
   (setq evil-undo-system 'undo-fu)
   (setq evil-respect-visual-line-mode t)
