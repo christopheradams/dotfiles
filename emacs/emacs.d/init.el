@@ -334,6 +334,7 @@ graphical display, but hide it if in terminal."
    "T" 'toggle-truncate-lines
    "ta" 'gptel-add
    "tf" 'gptel-add-file
+   "tg" 'gptel-agent
    "tm" 'gptel-mode
    "tr" 'gptel-rewrite
    "ts" 'gptel-set-topic
