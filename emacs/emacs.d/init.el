@@ -613,19 +613,20 @@ graphical display, but hide it if in terminal."
 ;;; VERTical Interactive COmpletion
 (use-package vertico
   :straight t
+  :demand t
   :custom
   (vertico-count 10)
-  (vertico-multiform-commands
-   '((execute-extended-command flat)))
   :init
-  (vertico-mode)
-  (if (minibufferp)
-      (run-at-time 0 nil #'vertico-multiform-mode)
-    (vertico-multiform-mode)))
+  (vertico-mode 1))
 
 (use-package vertico-multiform
-  :after vertico
-  :ensure nil)
+  :straight nil
+  :demand t
+  :custom
+  (vertico-multiform-commands
+   '((execute-extended-command flat)))
+  :config
+  (vertico-multiform-mode 1))
 
 ;;; Orderless completion style
 (use-package orderless
