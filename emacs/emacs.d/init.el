@@ -1195,8 +1195,8 @@ graphical display, but hide it if in terminal."
   :config
   (setq gptel-expert-commands t)
   (setq gptel-org-branching-context t)
-  (setf (alist-get 'org-mode gptel-prompt-prefix-alist) "_@me_\n")
-  (setf (alist-get 'org-mode gptel-response-prefix-alist) "_@bot_\n")
+  (setf (alist-get 'org-mode gptel-prompt-prefix-alist) "_@user_\n")
+  (setf (alist-get 'org-mode gptel-response-prefix-alist) "_@assistant_\n")
 
   (defun cxa/gptel-save-if-modified (&rest _ignored)
     (when (and buffer-file-name
