@@ -1187,7 +1187,7 @@ graphical display, but hide it if in terminal."
   :custom
   (gptel-model 'gpt-5.4-mini)
   (gptel-default-mode 'org-mode)
-  (gptel-highlight-methods '(margin))
+  (gptel-highlight-methods nil)
   :hook
   ((gptel-mode . visual-line-mode)
    (gptel-mode . gptel-highlight-mode)
