@@ -1050,7 +1050,9 @@ graphical display, but hide it if in terminal."
                   `(magit-popup-key ((t (:foreground ,colr0D))))
                   `(magit-section-heading ((t (:foreground ,colr0F :weight bold))))
 
-                  `(mode-line ((t (:background ,cust01 :foreground ,colr00 :box ,base04))))
+                  `(mode-line ((((type tty))
+                                (:underline t :box nil))
+                               (t (:background ,cust01 :foreground ,colr00 :box ,base04))))
                   `(mode-line-highlight ((t (:background ,cust00 :foreground ,colr07))))
                   `(mode-line-inactive ((t (:background ,base00 :foreground ,base03 :box ,base03))))
 
@@ -1091,7 +1093,9 @@ graphical display, but hide it if in terminal."
                   `(reb-match-2 ((t (:foreground ,base07 :background ,colr09)))) ; second subexpression
                   `(reb-match-3 ((t (:foreground ,base07 :background ,colr0F)))) ; third subexpression
 
-                  `(region ((t (:background ,colr0A :foreground ,colr00))))
+                  `(region ((((type tty))
+                            (:underline t :inverse-video nil))
+                            (t (:background ,colr0A :foreground ,colr00))))
 
                   `(secondary-selection ((t (:background ,base01))))
 
