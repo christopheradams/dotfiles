@@ -1025,7 +1025,9 @@ graphical display, but hide it if in terminal."
                   `(fringe ((t (:background ,base00))))
 
                   `(gptel-context-deletion-face ((t (:foreground ,colr09 :background ,colr0A))))
-                  `(gptel-context-highlight-face ((t (:foreground ,base07 :background ,colr0C))))
+                  `(gptel-context-highlight-face
+                    ((((type tty)) (:underline t))
+                     (t (:foreground ,base07 :background ,colr0C))))
                   `(gptel-response-fringe-highlight ((t (:foreground ,base03))))
                   `(gptel-response-highlight ((t (:foreground ,base07 :background ,colr0C))))
                   `(gptel-rewrite-highlight-face ((t (:foreground ,base07 :background ,colr0A))))
