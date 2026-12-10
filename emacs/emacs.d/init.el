@@ -452,6 +452,22 @@ graphical display, but hide it if in terminal."
             (tags . " %i %-12:c %b ")
             (search . " %i %-12:c %b "))))
 
+    ;; in Org Agenda, document that '1 gr' searches for the numbered
+    ;; TODO keyword, not '1 r'
+    (add-hook 'org-agenda-finalize-hook
+              (lambda ()
+                (save-excursion
+                  (goto-char (point-min))
+                  (let ((inhibit-read-only t))
+                    (while (re-search-forward "\\([N0]\\) r\\([’']\\)" nil t)
+                      (replace-match "\\1 gr\\2" t))))))
+
+    ;; in Org Agenda, treat 0 as a digit instead of beginning-of-line,
+    ;; so it can be used to search again for "(0)[ALL]"
+    (with-eval-after-load 'org-agenda
+      (evil-define-key '(normal motion) org-agenda-mode-map
+        "0" #'digit-argument))
+
     ;; ‘!’ (for a timestamp) or ‘@’ (for a note with timestamp)
     (setq org-todo-keywords
           (quote ((sequence "TODO(t)" "IDEA(i)" "CURRENT(c)" "STARTED(s)" "WAITING(w@)" "|" "DONE(d)")
