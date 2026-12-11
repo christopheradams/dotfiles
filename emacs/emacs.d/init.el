@@ -469,18 +469,29 @@ graphical display, but hide it if in terminal."
 
     ;; ‘!’ (for a timestamp) or ‘@’ (for a note with timestamp)
     (setq org-todo-keywords
-          (quote ((sequence "TODO(t)" "IDEA(i)" "CURRENT(c)" "STARTED(s)" "WAITING(w@)" "|" "DONE(d)")
-                  (sequence "|" "CANCELLED(x)" "DELEGATED(l@/!)" "DEFERRED(f!)"))))
+          '((sequence
+             "TODO(t)"
+             "IDEA(i)"
+             "NEXT(n)"
+             "OPEN(o)"    ;; started task
+             "PLAN(p)"    ;; project with tasks
+             "LOOP(r)"    ;; repeated task
+             "WAIT(w)"    ;; waiting on others
+             "HOLD(h)"    ;; postponed by me
+             "BUSY(b)"    ;; current task
+             "|"
+             "DONE(d)"
+             "DROP(x)"))) ;; canceled or moot task
 
-    (setq org-clock-in-switch-to-state "CURRENT")
-    (setq org-clock-out-switch-to-state "START")
+     (setq org-clock-in-switch-to-state "BUSY")
+     (setq org-clock-out-switch-to-state "OPEN")
 
     (setq org-todo-keyword-faces
           (quote (("TODO" . org-warning)
                   ("NEXT" . org-scheduled-today)
-                  ("CURRENT" . org-agenda-current-time)
-                  ("WAITING" . org-warning)
-                  ("STARTED" . org-warning))))
+                  ("BUSY" . org-agenda-current-time)
+                  ("WAIT" . org-warning)
+                  ("OPEN" . org-warning))))
 
     ;; agenda clock report
     (setq org-agenda-clockreport-parameter-plist
