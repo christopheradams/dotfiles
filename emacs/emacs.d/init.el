@@ -374,6 +374,12 @@ graphical display, but hide it if in terminal."
     (setq org-default-priority ?D)
     (setq org-duration-format '(("h" . nil) (special . 2)))
     (setq org-ellipsis "…") ;; … ⤵ ⬎
+    (setq org-export-backends '(ascii html icalendar latex md org))
+    (setq org-export-with-smart-quotes t)
+    (setq org-export-with-sub-superscripts '{})
+    (setq org-fontify-done-headline t)
+    (setq org-fontify-quote-and-verse-blocks t)
+    (setq org-fontify-whole-heading-line t)
     (setq org-html-validation-link nil)
     (setq org-log-done t)
     (setq org-log-into-drawer "LOGBOOK")
@@ -384,15 +390,9 @@ graphical display, but hide it if in terminal."
     (setq org-src-window-setup 'split-window-below)
     (setq org-startup-truncated nil)
     (setq org-treat-S-cursor-todo-selection-as-state-change nil)
-    (setq-default org-catch-invisible-edits 'smart)
     (setq org-use-fast-todo-selection 'expert)
 
-    (setq org-export-backends '(ascii html icalendar latex md org))
-    (setq org-export-with-sub-superscripts '{})
-    (setq org-export-with-smart-quotes t)
-    (setq org-fontify-done-headline t)
-    (setq org-fontify-quote-and-verse-blocks t)
-    (setq org-fontify-whole-heading-line t)
+    (setq-default org-catch-invisible-edits 'smart)
 
     ;; indentation
     (setq org-adapt-indentation 'headline-data)
