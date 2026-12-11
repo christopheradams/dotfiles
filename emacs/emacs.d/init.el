@@ -467,7 +467,10 @@ graphical display, but hide it if in terminal."
       (evil-define-key '(normal motion) org-agenda-mode-map
         "0" #'digit-argument))
 
-    ;; ‘!’ (for a timestamp) or ‘@’ (for a note with timestamp)
+    ;; WAIT(w!)   Timestamp on entering
+    ;; WAIT(w@)   Timestamp and note on entering
+    ;; WAIT(w/!)  Timestamp on leaving
+    ;; WAIT(w@/!) Note on entering, timestamp on leaving
     (setq org-todo-keywords
           '((sequence
              "TODO(t)"
