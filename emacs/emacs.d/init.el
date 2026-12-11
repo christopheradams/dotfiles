@@ -496,6 +496,9 @@ graphical display, but hide it if in terminal."
             (when (equal state "BUSY")
               "OPEN")))
 
+    (setq org-stuck-projects
+          '("/PLAN" ("TODO" "NEXT" "BUSY" "OPEN" "WAIT") nil ""))
+
     (setq org-todo-keyword-faces
           (quote (("TODO" . org-warning)
                   ("NEXT" . org-scheduled-today)
