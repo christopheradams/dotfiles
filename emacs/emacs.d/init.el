@@ -387,6 +387,7 @@ graphical display, but hide it if in terminal."
     (setq org-reverse-note-order t)
     (setq org-src-window-setup 'split-window-below)
     (setq org-startup-truncated nil)
+    (setq org-todo-repeat-to-state t)
     (setq org-treat-S-cursor-todo-selection-as-state-change nil)
     (setq org-use-fast-todo-selection 'expert)
 
