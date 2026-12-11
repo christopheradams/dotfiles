@@ -1151,6 +1151,12 @@ graphical display, but hide it if in terminal."
 
                   `(warning ((t (:foreground ,cust00 :weight normal))))
 
+                  `(wgrep-delete-face ((t (:foreground ,base00 :background ,colr08 :weight normal))))
+                  `(wgrep-done-face ((t (:foreground ,base00 :background ,colr0D :weight normal))))
+                  `(wgrep-face ((t (:foreground ,base00 :background ,colr0B :weight normal))))
+                  `(wgrep-file-face ((t (:foreground ,base00 :background ,colr0B :weight normal))))
+                  `(wgrep-reject-face ((t (:foreground ,base07 :background ,colr09 :weight normal))))
+
                   `(which-func ((t (:weight normal))))
 
                   `(widget-field ((t (:foreground ,base07 :background ,base04 :box (:line-width 1 :color ,base01))))))
