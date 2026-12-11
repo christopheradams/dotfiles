@@ -367,9 +367,7 @@ graphical display, but hide it if in terminal."
     (setq org-agenda-use-time-grid t)
     (setq org-agenda-window-setup 'current-window)
     (setq org-clock-idle-time 10)
-    (setq org-clock-in-switch-to-state "CURRENT")
     (setq org-clock-into-drawer t)
-    (setq org-clock-out-switch-to-state "STARTED")
     (setq org-clock-x11idle-program-name "xprintidle")
     (setq org-default-priority ?D)
     (setq org-duration-format '(("h" . nil) (special . 2)))
@@ -472,6 +470,9 @@ graphical display, but hide it if in terminal."
     (setq org-todo-keywords
           (quote ((sequence "TODO(t)" "IDEA(i)" "CURRENT(c)" "STARTED(s)" "WAITING(w@)" "|" "DONE(d)")
                   (sequence "|" "CANCELLED(x)" "DELEGATED(l@/!)" "DEFERRED(f!)"))))
+
+    (setq org-clock-in-switch-to-state "CURRENT")
+    (setq org-clock-out-switch-to-state "START")
 
     (setq org-todo-keyword-faces
           (quote (("TODO" . org-warning)
