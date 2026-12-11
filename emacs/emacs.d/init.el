@@ -486,8 +486,15 @@ graphical display, but hide it if in terminal."
              "DONE(d)"
              "DROP(x)"))) ;; canceled or moot task
 
-     (setq org-clock-in-switch-to-state "BUSY")
-     (setq org-clock-out-switch-to-state "OPEN")
+    (setq org-clock-in-switch-to-state
+          (lambda (state)
+            (unless (member state '("LOOP" "PLAN"))
+              "BUSY")))
+
+    (setq org-clock-out-switch-to-state
+          (lambda (state)
+            (when (equal state "BUSY")
+              "OPEN")))
 
     (setq org-todo-keyword-faces
           (quote (("TODO" . org-warning)
