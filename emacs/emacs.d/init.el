@@ -378,6 +378,7 @@ graphical display, but hide it if in terminal."
     (setq org-fontify-done-headline t)
     (setq org-fontify-quote-and-verse-blocks t)
     (setq org-fontify-whole-heading-line t)
+    (setq org-highlight-sparse-tree-matches nil)
     (setq org-html-validation-link nil)
     (setq org-log-done t)
     (setq org-log-into-drawer "LOGBOOK")
