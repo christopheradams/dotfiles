@@ -476,10 +476,10 @@ graphical display, but hide it if in terminal."
           '((sequence
              "TODO(t)"
              "IDEA(i)"
-             "NEXT(n)"
+             ;; "NEXT(n)"
              "OPEN(o)"    ;; started task
              "PLAN(p)"    ;; project with tasks
-             "LOOP(r)"    ;; repeated task
+             ;; "LOOP(r)" ;; repeated task
              "WAIT(w)"    ;; waiting on others
              "HOLD(h)"    ;; postponed by me
              "BUSY(b)"    ;; current task
