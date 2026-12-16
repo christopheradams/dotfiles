@@ -125,6 +125,20 @@
   (text-scale-set 0)
   (setq-local line-spacing nil))
 
+(defun cxa/zoom-all ()
+  "Zoom in one step in every open buffer."
+  (interactive)
+  (dolist (buffer (buffer-list))
+    (with-current-buffer buffer
+      (cxa/zoom-in))))
+
+(defun cxa/zoom-none ()
+  "Reset zoom in every open buffer."
+  (interactive)
+  (dolist (buffer (buffer-list))
+    (with-current-buffer buffer
+      (cxa/zoom-reset))))
+
 ;;; Line wrap fringe bitmaps
 (define-fringe-bitmap 'right-curly-arrow
   [#b00000000
