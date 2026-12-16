@@ -1129,6 +1129,7 @@ graphical display, but hide it if in terminal."
                   `(org-level-8 ((t (:foreground ,base04 :weight bold))))
                   `(org-link ((t (:underline t :foreground ,base0D))))
                   `(org-priority ((t (:foreground ,base07 :weight normal))))
+                  `(org-scheduled ((t (:foreground ,base06))))
                   `(org-scheduled-today ((t (:foreground ,colr0B :weight bold))))
                   `(org-tag ((t (:foreground ,base06 :weight normal))))
                   `(org-todo ((t (:background ,base00))))
