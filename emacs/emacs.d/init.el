@@ -325,6 +325,7 @@ graphical display, but hide it if in terminal."
    "on" 'org-insert-heading-respect-content
    "oN" 'org-add-note
    "oo" 'org-clock-out
+   "op" 'org-open-at-point
    "oq" 'org-set-tags-command
    "or" 'org-reveal
    "os" 'org-schedule
