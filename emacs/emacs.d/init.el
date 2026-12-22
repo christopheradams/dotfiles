@@ -320,7 +320,7 @@ graphical display, but hide it if in terminal."
    "oe" 'org-set-effort
    "oi" 'org-clock-in
    "oj" 'cxa/org-refile-jump
-   "oL" 'org-insert-link
+   "oL" 'cxa/org-insert-link
    "ol" 'org-store-link
    "on" 'org-insert-heading-respect-content
    "oN" 'org-add-note
@@ -561,6 +561,19 @@ graphical display, but hide it if in terminal."
   (interactive)
   (let ((current-prefix-arg '(4))) ;; emulate C-u
     (call-interactively 'org-refile)))
+
+(defun cxa/org-insert-link ()
+  "Insert an Org link after the Evil cursor, with a space if needed."
+  (interactive)
+  (when (and (boundp 'evil-state)
+             (eq evil-state 'normal)
+             (not (eolp)))
+    (forward-char 1))
+  (skip-chars-forward " \t")
+  (unless (or (bolp)
+              (memq (char-before) '(?\s ?\t)))
+    (insert " "))
+  (call-interactively #'org-insert-link))
 
 (defun cxa/add-property-with-date-created ()
   "Add CREATED property to the current item."
