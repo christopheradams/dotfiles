@@ -440,26 +440,24 @@ graphical display, but hide it if in terminal."
 
     (setq org-capture-templates
           `(("n" "Note" entry (file+olp "" "Inbox" "Notes")
-             "* %?\n- %i" :prepend t)
+             "* %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n- %i" :prepend t)
             ("t" "Todo" entry (file+olp "" "Inbox" "Tasks")
-             "* TODO %?\n- %i" :prepend t)
+             "* TODO %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n- %i" :prepend t)
             ("i" "Idea" entry (file+olp "" "Inbox" "Ideas")
-             "* IDEA %?\n- %i" :prepend t)
+             "* IDEA %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n- %i" :prepend t)
             ("d" "Date" entry (file+olp "" "Inbox" "Tasks")
-             "* %?%t\n- %i" :prepend t)
+             "* %?%t\n:PROPERTIES:\n:CREATED: %U\n:END:\n- %i" :prepend t)
             ("m" "Time" entry (file+olp "" "Inbox" "Tasks")
-             "* %?%T\n- %i" :prepend t)
+             "* %?%T\n:PROPERTIES:\n:CREATED: %U\n:END:\n- %i" :prepend t)
             ("r" "Range" entry (file+olp "" "Inbox" "Tasks")
-             "* %?%t--%t\n- %i" :prepend t)
+             "* %?%t--%t\n:PROPERTIES:\n:CREATED: %U\n:END:\n- %i" :prepend t)
             ("l" "Link" entry (file+olp "" "Inbox" "Tasks")
-             "* TODO %?\n- %a" :prepend t)
+             "* TODO %?\n:PROPERTIES:\n:CREATED: %U\n:END:\n- %a" :prepend t)
             ("j" "Journal" entry
              (file+olp+datetree ,(concat org-directory "/Journal.org"))
-             "* Journal%?%t :taiwan:taipei:\n- %i"
+             "* Journal%?%t :taiwan:taipei:\n:PROPERTIES:\n:CREATED: %U\n:END:\n- %i"
              :tree-type month
              :prepend t)))
-
-    (add-hook 'org-capture-before-finalize-hook 'cxa/add-property-with-date-created)
 
     (setq org-agenda-prefix-format
           (quote
@@ -574,11 +572,6 @@ graphical display, but hide it if in terminal."
               (memq (char-before) '(?\s ?\t)))
     (insert " "))
   (call-interactively #'org-insert-link))
-
-(defun cxa/add-property-with-date-created ()
-  "Add CREATED property to the current item."
-  (interactive)
-  (org-set-property "CREATED" (format-time-string (org-time-stamp-format '(16) t))))
 
 (defun cxa/org-todo-done-last-clock-out-time ()
   "Close the task at the time of the last clock out."
