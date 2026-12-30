@@ -986,6 +986,13 @@ graphical display, but hide it if in terminal."
 (use-package php-mode
   :straight t)
 
+;;; Lua
+(use-package lua-mode
+  :custom
+  (lua-indent-level 2)
+  :hook
+  (lua-mode . (lambda () (setq-local indent-tabs-mode nil))))
+
 ;;; GraphQL
 (use-package graphql-mode
   :straight t)
